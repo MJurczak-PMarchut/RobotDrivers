@@ -34,6 +34,7 @@ constexpr StrategyInfo kStrategies[] = {
 	{Strategy::MiniTomiV5, "V5"},
 	{Strategy::MiniNeuroV1, "NEURO1"},
 	{Strategy::MiniNeuroV2, "NEURO2"},
+	{Strategy::MiniNeuroG1, "NEUROG1"},
 };
 
 bool IsKnownStrategy(uint32_t value)
