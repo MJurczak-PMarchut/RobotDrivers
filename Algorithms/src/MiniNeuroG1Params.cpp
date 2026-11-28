@@ -36,7 +36,7 @@ static const MiniNeuroG1Params_t kDefaults = {
 	/* pid_ki                    */ 0.04,
 	/* pid_kd                    */ 0.00065,
 	/* oob_turn_mode             */ 1,
-	/* policy_mode               */ 1,
+	/* policy_mode               */ 0, // Default to teacher FSM until trained weights are embedded (set to 1 with trained weights)
 	/* dagger_beta               */ 0.0,
 	/* net_use_rear              */ 1,
 	/* net_use_rec               */ 1,

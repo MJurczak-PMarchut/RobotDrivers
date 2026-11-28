@@ -11,6 +11,6 @@
 
 #include "MiniNeuroG1Net.hpp"
 
-const float kNeuroG1DefaultWeights[kNeuroG1Weights] = {0.0f};
+extern const float kNeuroG1DefaultWeights[kNeuroG1Weights] = {0.0f};
 
 #endif /* ALGORITHMS_INC_MININEUROG1WEIGHTS_HPP_ */

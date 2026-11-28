@@ -242,7 +242,9 @@
 	#define DETECTION_THRESHOLD 800
 	#define LEFT_MOTOR_INVERTED_PWM  true
 
+#ifndef DEBUG_SCREEN
 	#define  DEBUG_SCREEN
+#endif
 
 	#define RIGHT_MOTOR_INVERTED_PWM true
 
