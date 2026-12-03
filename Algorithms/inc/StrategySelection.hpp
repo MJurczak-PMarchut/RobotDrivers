@@ -30,6 +30,7 @@ enum class Strategy : uint8_t
 	MiniNeuroV1 = 3,
 	MiniNeuroV2 = 4,
 	MiniNeuroG1 = 5,
+	MiniNeuroG1F = 6,   // MiniNeuroG1 against robots with flags
 };
 
 // Runs when no store holds a valid strategy.
@@ -42,6 +43,7 @@ inline constexpr Strategy kStrategyOrder[] = {
 	Strategy::MiniNeuroV1,
 	Strategy::MiniNeuroV2,
 	Strategy::MiniNeuroG1,
+	Strategy::MiniNeuroG1F,
 };
 
 enum class StrategyStorage : uint8_t

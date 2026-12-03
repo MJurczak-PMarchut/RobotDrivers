@@ -6,8 +6,9 @@
  */
 #include "stm32h7xx_hal.h"
 #if defined(ROBOT_MT_V4) || defined(ROBOT_MT_V5) || defined(ROBOT_MINI_NEURO_V1) || defined(ROBOT_MINI_NEURO_V2) || \
-	defined(ROBOT_MINI_NEURO_G1) || defined(ROBOT_ALGO_SELECT)
+	defined(ROBOT_MINI_NEURO_G1) || defined(ROBOT_MINI_NEURO_G1F) || defined(ROBOT_ALGO_SELECT)
 #include "RobotHardware.hpp"
+#include <cstdio>
 
 extern SPI_HandleTypeDef hspi2;
 extern TIM_HandleTypeDef htim3;   // LEFT/RIGHT_MOTOR_TIMER_PTR (RobotSpecificDefines.hpp)
@@ -114,6 +115,22 @@ void _stat_draw_bounding_boxes()
 	display.drawRect(0, 9, 128, 128-9, SSD1327_WHITE);
 	display.drawFastVLine(63, 9, (128-9),SSD1327_WHITE);
 	display.drawFastHLine(0, 63, 128,SSD1327_WHITE);
+}
+
+void DrawLogInfo(void)
+{
+	char name[25];
+	const char* file = logger.GetFileName();
+	std::snprintf(name, sizeof(name), "%s", file);
+	char* ext = std::strrchr(name, '.');
+	if(ext != nullptr)
+	{
+		*ext = '\0';   // "Log_12.txt" -> "Log_12": the box is only 10 characters wide
+	}
+	char text[32];
+	std::snprintf(text, sizeof(text), "Log:\n%s", (name[0] != '\0')? name : "brak SD");
+	StatsBox[3].clear_content();
+	StatsBox[3].print_wrapped(text);
 }
 #endif
 

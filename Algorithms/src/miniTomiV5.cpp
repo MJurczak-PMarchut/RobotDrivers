@@ -265,7 +265,7 @@ void MiniTomiV5::loop(void)
 			{
 				box.draw_all();
 			}
-			StatsBox[3].draw_glyph();
+			DrawLogInfo();   // which log file this run writes
 			StatsBox[2].draw_glyph(kGlyphMiniTomiV5);   // which strategy runs (StrategyGlyphs.hpp)
 			StatsBox[1].print_wrapped("AAAAA!!! Napierdalać!!!");
 			#endif

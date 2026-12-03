@@ -134,5 +134,6 @@ Robot* CreateMiniTomiV5(void);
 Robot* CreateMiniNeuroV1(void);
 Robot* CreateMiniNeuroV2(void);
 Robot* CreateMiniNeuroG1(void);
+Robot* CreateMiniNeuroG1F(void);
 
 #endif /* ALGORITHMS_INC_ALGO_THR_HPP_ */

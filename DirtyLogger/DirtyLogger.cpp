@@ -47,7 +47,7 @@ static uint32_t FindRecordEnd(const uint8_t *p, uint32_t len)
 DirtyLogger::DirtyLogger(uint8_t *retSD, char *SDPath, FATFS *SDFatFS, FIL *SDFile):
 		_available{false}, _retSD{retSD}, _SDPath{SDPath}, _SDFatFS{SDFatFS}, _SDFile{SDFile},
 		_head{0}, _tail{0}, _dropped{0}, _preallocated{false}, _prealloc_size{0},
-		_drain_all{false}, _wake{NULL}, _drained{NULL}, _writer{NULL}
+		_drain_all{false}, _wake{NULL}, _drained{NULL}, _writer{NULL}, _filename{}
 {
 
 }
@@ -227,6 +227,7 @@ void DirtyLogger::Init(void){
 		{
 			return;
 		}
+		snprintf(_filename, sizeof(_filename), "Log_0.txt");
 	}
 	else
 	{
@@ -248,6 +249,7 @@ void DirtyLogger::Init(void){
 		{
 			return;
 		}
+		snprintf(_filename, sizeof(_filename), "%s", filename);
 	}
 	Preallocate();
 	// f_expand() only updates the in-RAM file object, so until this sync the on-card

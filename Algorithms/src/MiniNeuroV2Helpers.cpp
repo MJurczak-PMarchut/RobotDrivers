@@ -430,7 +430,7 @@ void MiniNeuroV2::Calibrate(void)
 	StatsBox[1].draw_all();
 	StatsBox[2].draw_all();
 	StatsBox[3].draw_all();
-	StatsBox[3].draw_glyph();
+	DrawLogInfo();   // which log file this run writes
 	StatsBox[2].draw_glyph(kGlyphMiniNeuroV2);   // which strategy runs (StrategyGlyphs.hpp)
 	StatsBox[1].print_wrapped("AAAAA!!! Napierdalać!!!");
 #endif

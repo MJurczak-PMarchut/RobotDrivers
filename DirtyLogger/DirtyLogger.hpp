@@ -101,6 +101,8 @@ public:
 	/* False means f_expand() found no contiguous block and the logger fell back to
 	 * ordinary appending, so the writer is issuing f_sync after every flush again. */
 	bool IsPreallocated(void) const { return _preallocated; }
+	/* Name of this run's log file ("Log_N.txt"), or "" when no card / no file was opened. */
+	const char* GetFileName(void) const { return _filename; }
 private:
 	static void WriterTaskEntry(void *arg);
 	void WriterLoop(void);
@@ -132,6 +134,7 @@ private:
 	SemaphoreHandle_t _wake;    /* "there is work" - binary, extra gives are harmless */
 	SemaphoreHandle_t _drained; /* "the requested full drain finished" */
 	TaskHandle_t _writer;
+	char _filename[25];  /* this run's log file name, "" until Init() opens it */
 	/* 32-byte aligned: f_write()'s direct path hands this pointer straight to the
 	 * SDMMC IDMA, and sd_diskio.c's optional scratch and D-cache paths both need it. */
 	uint8_t _ring[DIRTYLOGGER_RING_SIZE] __attribute__((aligned(32)));

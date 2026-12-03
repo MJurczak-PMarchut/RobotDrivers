@@ -163,8 +163,8 @@ private:
 
 extern DisplayMortalThread DisplayThread;
 
-// Glyphs drawn by boundingBox::draw_glyph(): one per strategy (StrategyGlyphs.hpp) and this one,
-// shown in the bottom-left ("misc") box.
+// Glyphs drawn by boundingBox::draw_glyph(): one per strategy (StrategyGlyphs.hpp) and this
+// fallback one (GlyphFor() default). The bottom-left box shows the log file name instead.
 #include "StrategyGlyphs.hpp"
 inline const unsigned char epd_bitmap_Untitled[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
@@ -329,6 +329,9 @@ void _init_pg_draw_percentage(int16_t percentage);
 void _init_log_print_message(const char* str);
 void _init_display(void);
 void _stat_draw_bounding_boxes(void);
+// Bottom-left ("misc") box: which log file this run writes ("Log:" / "Log_N", no ".txt"),
+// or "brak SD" when the logger has no file open.
+void DrawLogInfo(void);
 #endif
 
 #endif /* ALGORITHMS_INC_ROBOTHARDWARE_HPP_ */
